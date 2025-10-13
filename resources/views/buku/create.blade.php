@@ -27,9 +27,9 @@
                         <select class="form-select form-select-md mb-3 @error('kategori') is-invalid @enderror"
                             id="kategori" name="kategori" required>
                             <option selected>Pilih Kategori</option>
-                            <option value="Novel">Fiksi</option>
-                            <option value="Komik">Non-Fiksi</option>
-                            <option value="Biografi">Ilmiah</option>
+                            <option value="Novel">Novel</option>
+                            <option value="Komik">Komik</option>
+                            <option value="Biografi">Biografi</option>
                         </select>
                         @error('kategori')
                             <div class="invalid-feedback">{{ $message }}</div>

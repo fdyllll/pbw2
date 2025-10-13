@@ -14,9 +14,15 @@ Route::get('/admin', function () {
 Route::get('/admin/buku', function () {
     return view('admin/buku/index');
 }); 
+// Route::get('/admin/mahasiwa', function () {
+//     return view('admin/mahasiswa/index');
+// }); 
 Route::get('/buku/tambah-buku', function () {
     return view('buku/create');
 }); 
+// Route::get('/mahasiswa/tambah-mahasiswa', function () {
+//     return view('mahasiswa/create');
+// }); 
 
 Route::resource('buku', BukuController::class);
 
