@@ -1,0 +1,53 @@
+<x-layout>
+    <div class="container">
+        <div class="row p-lg-3">
+            <div class="col">
+                <form>
+                    <h1>Tambah buku</h1>
+                    <div class="mb-3">
+                        <label for="judul" class="form-label">Judul</label>
+                        <input type="text" class="form-control" 
+                                    value="{{ old('judul') }}" id="judul" name="judul" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="penulis" class="form-label">Penulis</label>
+                        <input type="text" class="form-control" 
+                                    value="{{ old('penulis') }}" id="penulis" name="penulis" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="kategori" class="form-label">Kategori</label>
+                        <select class="form-select form-select-md mb-3"
+                            id="kategori" name="kategori" required>
+                            <option selected>Pilih Kategori</option>
+                            <option value="Novel">Fiksi</option>
+                            <option value="Komik">Non-Fiksi</option>
+                            <option value="Biografi">Ilmiah</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="sampul" class="form-label">Sampul Buku</label>  
+                        <img class="img-preview img-fluid mb-3" width="250px">
+                        <input class="form-control" type="file" id="sampul" name="sampul"
+                            onchange="previewImage()">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button> 
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function previewImage() {
+            const image = document.querySelector('#sampul');
+            const imgPreview = document.querySelector('.img-preview');
+
+            imgPreview.style.display = 'block';
+
+            const oFReader = new FileReader();
+            oFReader.readAsDataURL(image.files[0]);
+
+            oFReader.onload = function(oFREvent) {
+                imgPreview.src = oFREvent.target.result;
+            }
+        }
+    </script>
+</x-layout>
