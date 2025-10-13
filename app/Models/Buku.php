@@ -15,4 +15,16 @@ class Buku extends Model
     public function category(){
         return $this->belongsTo(Category::class);
     }
+
+    // di dalam class Buku
+public function penulis()
+{
+    return $this->belongsTo(\App\Models\Penulis::class, 'penulis_id');
+}
+
+public function penerbit()
+{
+    return $this->belongsTo(\App\Models\Penerbit::class, 'penerbit_id');
+}
+
 }

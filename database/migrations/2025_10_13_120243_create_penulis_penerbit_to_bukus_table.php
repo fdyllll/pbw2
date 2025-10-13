@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::table('bukus', function (Blueprint $table) {
+            // pastikan kolom belum ada; jika sudah ada, sesuaikan
+            if (!Schema::hasColumn('bukus', 'penulis_id')) {
+                $table->foreignId('penulis_id')->nullable()->after('category_id')->constrained('penulis')->nullOnDelete();
+            }
+            if (!Schema::hasColumn('bukus', 'penerbit_id')) {
+                $table->foreignId('penerbit_id')->nullable()->after('penulis_id')->constrained('penerbits')->nullOnDelete();
+            }
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('bukus', function (Blueprint $table) {
+            if (Schema::hasColumn('bukus', 'penerbit_id')) {
+                $table->dropConstrainedForeignId('penerbit_id');
+            }
+            if (Schema::hasColumn('bukus', 'penulis_id')) {
+                $table->dropConstrainedForeignId('penulis_id');
+            }
+        });
+    }
+};

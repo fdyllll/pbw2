@@ -38,9 +38,11 @@ class BukuController extends Controller
     {
         $ValidatedData = $request->validate(rules: [
             'judul'   => 'required',
-            'penulis' => 'required',
             'category_id'=> 'required',
-            'sampul'  => 'required|image|file|max:2048',
+            'sampul'  => 'required|image|file|max:2048', 
+            'penulis_id' => 'nullable|exists:penulis,id',
+            'penerbit_id' => 'nullable|exists:penerbits,id',
+
         ]);
         
         if ($request->file('sampul')) {
@@ -86,9 +88,12 @@ class BukuController extends Controller
     {
         $ValidatedData = $request->validate([
             'judul'   => 'required',
-            'penulis' => 'required',
+    
             'kategori'=> 'required',
             'sampul'  => 'image|file|max:2048',
+            'penulis_id' => 'nullable|exists:penulis,id',
+            'penerbit_id' => 'nullable|exists:penerbits,id',
+
         ]);
 
         if ($request->file('sampul')) {

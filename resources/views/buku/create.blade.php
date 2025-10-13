@@ -15,25 +15,33 @@
 
                     </div>
                     <div class="mb-3">
-                        <label for="penulis" class="form-label">Penulis</label>
-                        <input type="text" class="form-control @error('penulis') is-invalid @enderror" 
-                                    value="{{ old('penulis') }}" id="penulis" name="penulis" required>
-                                    @error('penulis')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                        <label>Penulis</label>
+                            <select name="penulis_id" class="form-control">
+                                <option value="">-- Pilih Penulis --</option>
+                                @foreach(\App\Models\Penulis::all() as $pen)
+                                    <option value="{{ $pen->id }}">{{ $pen->nama }}</option>
+                                @endforeach
+                            </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Penerbit</label>
+                        <select name="penerbit_id" class="form-control">
+                            <option value="">-- Pilih Penerbit --</option>
+                            @foreach(\App\Models\Penerbit::all() as $pub)
+                                <option value="{{ $pub->id }}">{{ $pub->nama }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="mb-3">
-                        <label for="kategori" class="form-label">Kategori</label> 
-                        <select class="form-select form-select-md mb-3 @error('kategori') is-invalid @enderror"
-                            id="kategori" name="kategori" required>
-                            <option selected>Pilih Kategori</option>
-                            <option value="Novel">Novel</option>
-                            <option value="Komik">Komik</option>
-                            <option value="Biografi">Biografi</option>
+                        <label for="category" class="form-label">Kategori</label>
+                        <select name="category_id" class="form-control">
+                            <option value="">--Pilih Kategori--</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
                         </select>
-                        @error('kategori')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+
                     </div>
                     <div class="mb-3">
                         <label for="sampul" class="form-label">Sampul Buku</label>  
@@ -43,16 +51,6 @@
                             @error('sampul')
                                 <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="category" class="form-label">Kategori</label>
-                        <select name="category_id" class="form-control">
-                            <option value="">Pilih Kategori</option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
-                            @endforeach
-                        </select>
-
                     </div>
 
                     <button type="submit" class="btn btn-primary">Submit</button> 

@@ -3,6 +3,8 @@
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PenulisController;
+use App\Http\Controllers\PenerbitController;
 
 Route::get('/', function () {
     return view('Landingpage');
@@ -27,5 +29,6 @@ Route::get('/buku/tambah-buku', function () {
 
 Route::resource('buku', BukuController::class);
 Route::resource('category', CategoryController::class);
-
+Route::resource('penulis', PenulisController::class);
+Route::resource('penerbit', PenerbitController::class);
 
