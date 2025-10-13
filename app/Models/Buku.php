@@ -9,4 +9,6 @@ class Buku extends Model
 {
     /** @use HasFactory<\Database\Factories\BukuFactory> */
     use HasFactory;
+
+    protected $guarded  = ['id'];
 }
