@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
+use App\Models\Category;
 use App\Http\Requests\StoreBukuRequest;
 use App\Http\Requests\UpdateBukuRequest;
 use Illuminate\Http\Request;
@@ -17,9 +18,8 @@ class BukuController extends Controller
      */
     public function index()
     {
-        return view('buku/index',[
-        'bukus' => DB::table('bukus')->get()
-        ]);
+        $bukus = Buku::with('category')->get();
+        return view('buku/index', compact('bukus'));
     }
 
     /**
@@ -27,18 +27,19 @@ class BukuController extends Controller
      */
     public function create()
     {
-        return view('buku/create');
+        $categories = Category::all();
+        return view('buku.create', compact('categories'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreBukuRequest $request)
     {
         $ValidatedData = $request->validate(rules: [
             'judul'   => 'required',
             'penulis' => 'required',
-            'kategori'=> 'required',
+            'category_id'=> 'required',
             'sampul'  => 'required|image|file|max:2048',
         ]);
         
@@ -61,12 +62,21 @@ class BukuController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Buku $buku)
+    public function edit($id)
     {
-        $test = DB::table('bukus')->where('id', $buku->id)->get();
-        return view('buku/update',[
-            'buku' => $test[0]
-        ]);
+        $buku = Buku::findOrFail($id);
+        $categories = Category::all();
+        return view('buku/update', compact('buku', 'categories'));
+
+        if ($request->file('sampul')) {
+            if ($request->sampulLama) {
+                Storage::delete($request->sampulLama);
+            }
+            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
+        }
+
+        Buku::where('id', $id)->update($ValidatedData);
+        return redirect('/buku')->with('success', 'Data Berhasil diperbarui!');
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,5 +26,6 @@ Route::get('/buku/tambah-buku', function () {
 // }); 
 
 Route::resource('buku', BukuController::class);
+Route::resource('category', CategoryController::class);
 
 

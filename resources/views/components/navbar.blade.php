@@ -16,6 +16,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/buku">buku</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/category">Kategori</a>
+                </li>
             </ul>
         </div>
     </div>
