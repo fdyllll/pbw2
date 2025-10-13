@@ -29,7 +29,7 @@ class PenulisController extends Controller
 
         // flash for SweetAlert
         session()->flash('success', 'Penulis berhasil ditambahkan.');
-        return redirect()->route('penulis.index');
+        return redirect()->route('penulis.index')->with('success', 'Data Berhasil');
     }
 
     public function edit(Penulis $penulis)
@@ -46,13 +46,13 @@ class PenulisController extends Controller
 
         $penulis->update($data);
         session()->flash('success', 'Penulis berhasil diubah.');
-        return redirect()->route('penulis.index');
+        return redirect()->route('penulis.index')->with('success', 'Data Berhasil diperbarui!');
     }
 
     public function destroy(Penulis $penulis)
     {
         $penulis->delete();
         session()->flash('success', 'Penulis berhasil dihapus.');
-        return redirect()->route('penulis.index');
+        return redirect()->route('penulis.index')->with('success', 'Data Berhasil dihapus!');
     }
 }

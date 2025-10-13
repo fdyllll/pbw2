@@ -28,7 +28,7 @@ class PenerbitController extends Controller
 
         Penerbit::create($data);
         session()->flash('success', 'Penerbit berhasil ditambahkan.');
-        return redirect()->route('penerbit.index');
+        return redirect()->route('penerbit.index')->with('success', 'Data Berhasil');
     }
 
     public function edit(Penerbit $penerbit)
@@ -46,13 +46,13 @@ class PenerbitController extends Controller
 
         $penerbit->update($data);
         session()->flash('success', 'Penerbit berhasil diubah.');
-        return redirect()->route('penerbit.index');
+        return redirect()->route('penerbit.index')->with('success', 'Data Berhasil diperbarui');
     }
 
     public function destroy(Penerbit $penerbit)
     {
         $penerbit->delete();
         session()->flash('success', 'Penerbit berhasil dihapus.');
-        return redirect()->route('penerbit.index');
+        return redirect()->route('penerbit.index')->with('success', 'Data Berhasil dihapus!');
     }
 }

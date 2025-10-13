@@ -36,7 +36,7 @@ class CategoryController extends Controller
         Category::create([
             'name' => $request->name
         ]);
-        return redirect()->route('category.index');
+        return redirect()->route('category.index')->with('success', 'Data Berhasil !');
     }
 
     /**
@@ -65,7 +65,7 @@ class CategoryController extends Controller
         ]);
 
         $category->update($validated);
-        return redirect()->route('category.index');
+        return redirect()->route('category.index')->with('success', 'Data Berhasil diperbarui!');
     }
 
     /**
@@ -74,6 +74,6 @@ class CategoryController extends Controller
     public function destroy(Category $category)
     {
         $category->delete();
-        return redirect()->route('category.index');
+        return redirect()->route('category.index')->with('success', 'Data Berhasil dihapus!');
     }
 }

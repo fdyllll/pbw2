@@ -4,123 +4,102 @@ namespace App\Http\Controllers;
 
 use App\Models\Buku;
 use App\Models\Category;
-use App\Http\Requests\StoreBukuRequest;
-use App\Http\Requests\UpdateBukuRequest;
+use App\Models\Penulis;
+use App\Models\Penerbit;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-
+use Illuminate\Support\Facades\DB;
 
 class BukuController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Tampilkan daftar semua buku.
      */
     public function index()
     {
-        $bukus = Buku::with('category')->get();
-        return view('buku/index', compact('bukus'));
+        $bukus = Buku::with(['category', 'penulis', 'penerbit'])->get();
+        return view('buku.index', compact('bukus'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Form tambah buku baru.
      */
     public function create()
     {
         $categories = Category::all();
-        return view('buku.create', compact('categories'));
+        $penulis = Penulis::all();
+        $penerbit = Penerbit::all();
+        return view('buku.create', compact('categories', 'penulis', 'penerbit'));
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Simpan buku baru ke database.
      */
-    public function store(StoreBukuRequest $request)
+    public function store(Request $request)
     {
-        $ValidatedData = $request->validate(rules: [
-            'judul'   => 'required',
-            'category_id'=> 'required',
-            'sampul'  => 'required|image|file|max:2048', 
-            'penulis_id' => 'nullable|exists:penulis,id',
-            'penerbit_id' => 'nullable|exists:penerbits,id',
-
+        $validatedData = $request->validate([
+            'judul' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'penulis_id' => 'required|exists:penulis,id',
+            'penerbit_id' => 'required|exists:penerbits,id',
+            'sampul' => 'required|image|file|max:2048',
         ]);
-        
+
         if ($request->file('sampul')) {
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
+            $validatedData['sampul'] = $request->file('sampul')->store('sampul-buku');
         }
-          Buku::create($ValidatedData);
-          return redirect('/buku');
 
+        Buku::create($validatedData);
+        return redirect('/buku')->with('success', 'Buku berhasil ditambahkan!');
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Buku $buku)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
+     * Form edit buku.
      */
     public function edit($id)
     {
         $buku = Buku::findOrFail($id);
         $categories = Category::all();
-        return view('buku/update', compact('buku', 'categories'));
+        $penulis = Penulis::all();
+        $penerbit = Penerbit::all();
 
-        if ($request->file('sampul')) {
-            if ($request->sampulLama) {
-                Storage::delete($request->sampulLama);
-            }
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
-        }
-
-        Buku::where('id', $id)->update($ValidatedData);
-        return redirect('/buku')->with('success', 'Data Berhasil diperbarui!');
+        return view('buku.update', compact('buku', 'categories', 'penulis', 'penerbit'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update data buku yang ada.
      */
-    public function update(UpdateBukuRequest $request, $id)
+    public function update(Request $request, $id)
     {
-        $ValidatedData = $request->validate([
-            'judul'   => 'required',
-    
-            'kategori'=> 'required',
-            'sampul'  => 'image|file|max:2048',
-            'penulis_id' => 'nullable|exists:penulis,id',
-            'penerbit_id' => 'nullable|exists:penerbits,id',
-
+        $validatedData = $request->validate([
+            'judul' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
+            'penulis_id' => 'required|exists:penulis,id',
+            'penerbit_id' => 'required|exists:penerbits,id',
+            'sampul' => 'image|file|max:2048',
         ]);
 
         if ($request->file('sampul')) {
             if ($request->sampulLama) {
                 Storage::delete($request->sampulLama);
             }
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
+            $validatedData['sampul'] = $request->file('sampul')->store('sampul-buku');
         }
-        Buku::where('id', $id)->update($ValidatedData);
-        return redirect('/buku');
-        //
+
+        Buku::where('id', $id)->update($validatedData);
+        return redirect('/buku')->with('success', 'Data buku berhasil diperbarui!');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Hapus buku dari database.
      */
     public function destroy(Buku $buku)
     {
-        $test = DB::table('bukus')->select('sampul')
-        ->where('id', $buku->id)
-        ->get();
-
-        if ($test[0]->sampul) {
-            Storage::delete($test[0]->sampul);
+        if ($buku->sampul) {
+            Storage::delete($buku->sampul);
         }
+
         Buku::destroy($buku->id);
-        return redirect('/buku');
-        //
+        return redirect('/buku')->with('success', 'Buku berhasil dihapus!');
     }
 }

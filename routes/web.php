@@ -29,6 +29,8 @@ Route::get('/buku/tambah-buku', function () {
 
 Route::resource('buku', BukuController::class);
 Route::resource('category', CategoryController::class);
-Route::resource('penulis', PenulisController::class);
+Route::resource('penulis', PenulisController::class)->parameters([
+    'penulis' => 'penulis'
+]);
 Route::resource('penerbit', PenerbitController::class);
 
