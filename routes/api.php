@@ -42,3 +42,34 @@ Route::middleware('auth:sanctum')->post('/products', function (Request $request)
 
    return response()->json(['message' => 'Product added successfully'], 201);
 });
+
+// Update produk dengan PUT
+Route::middleware('auth:sanctum')->put('/products/{id}', function (Request $request, $id) {
+   $product = Product::findOrFail($id);
+
+   // Validasi input
+   $request->validate([
+      'name' => 'required|string',
+      'description' => 'required|string',
+      'price' => 'required|numeric',
+   ]);
+
+   // Update data produk
+   $product->update([
+      'name' => $request->name,
+      'description' => $request->description,
+      'price' => $request->price,
+   ]);
+
+   return response()->json(['message' => 'Product updated successfully'], 200);
+});
+
+// Hapus produk dengan DELETE
+Route::middleware('auth:sanctum')->delete('/products/{id}', function ($id) {
+   $product = Product::findOrFail($id);
+
+   // Hapus produk
+   $product->delete();
+
+   return response()->json(['message' => 'Product deleted successfully'], 200);
+});
