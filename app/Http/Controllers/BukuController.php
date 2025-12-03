@@ -39,16 +39,15 @@ class BukuController extends Controller
         $ValidatedData = $request->validate(rules: [
             'judul'   => 'required',
             'penulis' => 'required',
-            'category_id'=> 'required',
+            'category_id' => 'required',
             'sampul'  => 'required|image|file|max:2048',
         ]);
-        
-        if ($request->file('sampul')) {
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
-        }
-          Buku::create($ValidatedData);
-          return redirect('/buku');
 
+        if ($request->file('sampul')) {
+            $ValidatedData['sampul'] = $request->file('sampul')->store('sampul-buku', 'public');
+        }
+        Buku::create($ValidatedData);
+        return redirect('/buku');
     }
 
     /**
@@ -67,16 +66,6 @@ class BukuController extends Controller
         $buku = Buku::findOrFail($id);
         $categories = Category::all();
         return view('buku/update', compact('buku', 'categories'));
-
-        if ($request->file('sampul')) {
-            if ($request->sampulLama) {
-                Storage::delete($request->sampulLama);
-            }
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
-        }
-
-        Buku::where('id', $id)->update($ValidatedData);
-        return redirect('/buku')->with('success', 'Data Berhasil diperbarui!');
     }
 
     /**
@@ -84,22 +73,20 @@ class BukuController extends Controller
      */
     public function update(UpdateBukuRequest $request, $id)
     {
-        $ValidatedData = $request->validate([
-            'judul'   => 'required',
-            'penulis' => 'required',
-            'kategori'=> 'required',
-            'sampul'  => 'image|file|max:2048',
-        ]);
+        $buku = Buku::findOrFail($id);
+
+        $ValidatedData = $request->validated();
 
         if ($request->file('sampul')) {
-            if ($request->sampulLama) {
-                Storage::delete($request->sampulLama);
+            if ($buku->sampul) {
+                Storage::disk('public')->delete($buku->sampul);
             }
-            $ValidatedData['sampul'] = $request->file('sampul')->store('/sampul-buku');
+            $ValidatedData['sampul'] = $request->file('sampul')->store('sampul-buku', 'public');
         }
-        Buku::where('id', $id)->update($ValidatedData);
-        return redirect('/buku');
-        //
+
+        $buku->update($ValidatedData); 
+
+        return redirect('/buku')->with('success', 'Buku berhasil diperbarui!');
     }
 
     /**
@@ -108,8 +95,8 @@ class BukuController extends Controller
     public function destroy(Buku $buku)
     {
         $test = DB::table('bukus')->select('sampul')
-        ->where('id', $buku->id)
-        ->get();
+            ->where('id', $buku->id)
+            ->get();
 
         if ($test[0]->sampul) {
             Storage::delete($test[0]->sampul);

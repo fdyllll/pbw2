@@ -22,29 +22,7 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                     </div>
-                    <div class="mb-3">
-                        <label for="kategori" class="form-label">Kategori</label> 
-                        <select class="form-select form-select-md mb-3 @error('kategori') is-invalid @enderror"
-                            id="kategori" name="kategori" required>
-                            <option selected>Pilih Kategori</option>
-                            <option value="Novel">Novel</option>
-                            <option value="Komik">Komik</option>
-                            <option value="Biografi">Biografi</option>
-                        </select>
-                        @error('kategori')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="sampul" class="form-label">Sampul Buku</label>  
-                        <img class="img-preview img-fluid mb-3" width="250px">
-                        <input class="form-control @error('sampul') is-invalid @enderror" type="file" id="sampul" name="sampul"
-                            onchange="previewImage()">
-                            @error('sampul')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                    </div>
-                    <div class="mb-3">
+                                      <div class="mb-3">
                         <label for="category" class="form-label">Kategori</label>
                         <select name="category_id" class="form-control">
                             <option value="">Pilih Kategori</option>
@@ -54,6 +32,17 @@
                         </select>
 
                     </div>
+              
+                    <div class="mb-3">
+                        <label for="sampul" class="form-label">Sampul Buku</label>  
+                        <img class="img-preview img-fluid mb-3" width="250px">
+                        <input class="form-control @error('sampul') is-invalid @enderror" type="file" id="sampul" name="sampul"
+                            onchange="previewImage()">
+                            @error('sampul')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                    </div>
+  
 
                     <button type="submit" class="btn btn-primary">Submit</button> 
                 </form>

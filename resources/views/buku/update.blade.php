@@ -5,11 +5,11 @@
                 <form action="/buku/{{ $buku->id }}" method="POST" enctype="multipart/form-data">
                     @method('put')
                     @csrf
-                <h3>Ubah Buku</h3>
+                    <h3>Ubah Buku</h3>
                     <div class="mb-3">
                         <label for="judul" class="form-label">Judul</label>
                         <input type="text" class="form-control @error('judul') is-invalid @enderror"
-                            value="{{ old('judul',$buku->judul) }}" id="judul" name="judul">
+                            value="{{ old('judul', $buku->judul) }}" id="judul" name="judul">
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -30,9 +30,9 @@
                             id="category_id" name="category_id">
                             <option value="" selected>Pilih kategori</option>
                             @foreach ($categories as $category)
-                                <option value="{{ $category->id }}"
-                                    {{ old('category_id', $buku->category_id, == $category->id ? 'selected' : '' }}>
+                                <option value="{{ $category->id }}">
                                     {{ $category->name }}</option>
+                            @endforeach
                         </select>
                         @error('category_id')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -42,15 +42,15 @@
                     <div class="mb-3">
                         <label for="sampul" class="form-label">Sampul Buku</label>
                         @if ($buku->sampul)
-                            <img src="{{ asset('storage/' . $buku->sampul) }}" 
-                            class="img-preview img-fluid mb-3 d-block" width="250px">
+                            <img src="{{ asset('storage/' . $buku->sampul) }}"
+                                class="img-preview img-fluid mb-3 d-block" width="250px">
                         @else
                             <img class="img-preview img-fluid mb-3" width="250px">
                         @endif
 
                         <input type="hidden" name="sampulLama" value="{{ $buku->sampul }}">
-                        <input  class="form-control @error('sampul') is-invalid @enderror" type="file"
-                            value="{{ $buku->sampul}}" id="sampul" name="sampul" onchange="previewImage()">
+                        <input class="form-control @error('sampul') is-invalid @enderror" type="file"
+                            value="{{ $buku->sampul }}" id="sampul" name="sampul" onchange="previewImage()">
                         @error('sampul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror

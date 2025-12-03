@@ -18,9 +18,9 @@ Route::get('/admin/buku', function () {
 // Route::get('/admin/mahasiwa', function () {
 //     return view('admin/mahasiswa/index');
 // }); 
-Route::get('/buku/tambah-buku', function () {
-    return view('buku/create');
-}); 
+// Route::get('/buku/tambah-buku', function () {
+//     return view('buku/create');
+// }); 
 // Route::get('/mahasiswa/tambah-mahasiswa', function () {
 //     return view('mahasiswa/create');
 // }); 

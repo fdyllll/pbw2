@@ -4,7 +4,7 @@
             <h3>Edit Kategori</h3>
 
             <div class="col">
-                <form action="{{route('category.update', $category->id}}" method="POST">
+                <form action="/category/{{ $category->id }}" method="POST">
                     @method('put')
                     @csrf
                     <div class="mb-3">
