@@ -33,6 +33,14 @@ Route::post('/login', function (Request $request) {
    return response()->json(['token' => $token]);
 });
 
+ // Rute Logout (POST) - Memerlukan otentikasi
+    Route::middleware('auth:sanctum')->post('/logout', function (Request $request) {
+        // Hapus token saat ini (currentAccessToken)
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Successfully logged out and token revoked.'], 200);
+    });
+
 Route::middleware('auth:sanctum')->post('/products', function (Request $request) {
    $product = Product::create([
       'name' => $request->name,
